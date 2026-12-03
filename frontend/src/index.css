@@ -1,0 +1,255 @@
+/* ===== Cores (tema claro e escuro) ===== */
+:root {
+  --fundo: #f5f3ef;
+  --superficie: #ffffff;
+  --texto: #1f1d1a;
+  --texto-suave: #6b665e;
+  --borda: #e2ddd5;
+  --primaria: #b4532a;
+  --primaria-hover: #973f1b;
+  --texto-primaria: #ffffff;
+  --erro: #b42318;
+  --erro-fundo: #fef3f2;
+  --sucesso: #067647;
+  --sucesso-fundo: #ecfdf3;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px rgb(0 0 0 / 0.06);
+
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #171512;
+    --superficie: #221f1b;
+    --texto: #f2efea;
+    --texto-suave: #a39d93;
+    --borda: #3a352f;
+    --primaria: #e07a4f;
+    --primaria-hover: #ec916a;
+    --texto-primaria: #1a1714;
+    --erro: #f97066;
+    --erro-fundo: #3b1512;
+    --sucesso: #47cd89;
+    --sucesso-fundo: #0f2e1f;
+  }
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+#root {
+  padding: 48px 16px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--primaria);
+  font-weight: 500;
+}
+
+a:hover {
+  color: var(--primaria-hover);
+}
+
+/* ===== Formulários ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 24px 0 20px;
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+input:focus {
+  outline: 2px solid var(--primaria);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+/* Mensagem de erro logo abaixo de um campo inválido */
+input[aria-invalid="true"] + p {
+  color: var(--erro);
+  font-size: 0.8125rem;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primaria);
+  color: var(--texto-primaria);
+  cursor: pointer;
+}
+
+form button {
+  margin-top: 16px;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primaria-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ===== Mensagens ===== */
+[role="alert"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--erro-fundo);
+  color: var(--erro);
+  font-size: 0.875rem;
+}
+
+[role="status"] {
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: var(--sucesso-fundo);
+  color: var(--sucesso);
+  font-size: 0.875rem;
+}
+
+/* ===== Login e Cadastro: cartão centralizado ===== */
+#root > div:has(> form) {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+#root > div:has(> form) > p {
+  color: var(--texto-suave);
+}
+
+#root > div:has(> form) > a {
+  display: block;
+  text-align: center;
+}
+
+/* ===== Mesas ===== */
+#root > div:not(:has(> form)) {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Tudo ocupa a largura toda, menos o título e o botão Sair, que dividem a linha */
+#root > div:not(:has(> form)) > * {
+  grid-column: 1 / -1;
+}
+
+#root > div:not(:has(> form)) > h1 {
+  grid-column: 1;
+  margin: 0;
+}
+
+#root > div:not(:has(> form)) > button {
+  grid-column: 2;
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borda);
+}
+
+#root > div:not(:has(> form)) > button:hover {
+  background: var(--superficie);
+}
+
+/* "Olá: NOME" */
+#root > div:not(:has(> form)) > p:first-child {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+  border-bottom: 1px solid var(--borda);
+}
+
+tbody tr + tr td {
+  border-top: 1px solid var(--borda);
+}
+
+tbody tr:hover {
+  background: var(--fundo);
+}
+
+/* ===== Página não encontrada (sem div, direto no #root) ===== */
+#root > h1 {
+  text-align: center;
+  margin-top: 40px;
+}
+
+#root > a {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+}
